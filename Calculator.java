@@ -1,38 +1,57 @@
 import java.util.Scanner;
-
 public class Calculator {
     public static void main(String[] args) {
-        Scanner reader = new Scanner(System.in);
-
-        System.out.print("Shkruaj numrin e parë: ");
-        double num1 = reader.nextDouble();
-
-        System.out.print("Shkruaj numrin e dytë: ");
-        double num2 = reader.nextDouble();
-
-        System.out.print("Zgjidh veprimin (+, -, *, /): ");
-        char operator = reader.next().charAt(0);
-
-        double result;
-
-        switch (operator) {
-            case '+': result = num1 + num2; break;
-            case '-': result = num1 - num2; break;
-            case '*': result = num1 * num2; break;
-            case '/':
-                if (num2 != 0) {
-                    result = num1 / num2;
-                } else {
-                    System.out.println("Gabim: Pjesëtimi me zero nuk lejohet!");
-                    return;
-                }
-                break;
-            default:
-                System.out.println("Operatori është i gabuar!");
+        Scanner sc = new Scanner(System.in);
+        
+            System.out.println("Write the first number: ");
+            double nr1 = sc.nextDouble();
+            
+            System.out.println("Choose one operator (+, -, *, /, %, ^): ");
+            char operator = sc.next().charAt(0);
+            
+            System.out.println("Write the second number: ");
+            double nr2 = sc.nextDouble();
+            
+            double result = 0;
+            
+            switch (operator) {
+                case '+': 
+					result = nr1+nr2; 
+				break;
+                case '-': 
+					result = nr1-nr2; 
+				break;
+                case '*': 
+					result = nr1*nr2;
+				break;
+                case '/':
+                    if(nr2!=0)
+						result = nr1/nr2;
+					else{ 
+					System.out.println("Error: Division by zero"); 
+						return; 
+					}
+                    break;
+                case '%':
+                    if (nr2==0) 
+						result = 0;
+                    else if (nr1<nr2) 
+						result = nr1;
+                    else 
+						result = nr1%nr2;
+                    break;
+                case '^':
+                    result = Math.pow(nr1,nr2);
+                    break;
+                default:
+                    System.out.println("Operator is invalid");
                 return;
-        }
+            }
+            
+            System.out.println(nr1 + " " + operator + " " + nr2 + " = " + result);
 
-        System.out.printf("%.2f %c %.2f = %.2f%n", num1, operator, num2, result);
-        reader.close();
+       
+            sc.close(); 
+       
     }
 }
