@@ -1,2 +1,1 @@
-# Java
-Java projects
+https://github.com/binaG1/Java.git
